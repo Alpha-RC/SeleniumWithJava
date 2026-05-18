@@ -1,0 +1,234 @@
+/*
+Access Modifiers in Java
+
+So in Java we have Project
+in this case we have javapractice as a project
+So javapractice is parent of all pkges present in src folder
+so basically
+
+javapractice-->src-->pkges
+
+under these pkges we have classes
+and under classes we have Methods and Variables
+
+
+Now for these methods and variables we have access modifiers
+
+1. Public
+2. Protected
+3. Default
+4. Private
+
+Private:
+    If access modifiers is a private then the scope of those methods and variables are limited to their classes only
+    It cannot be accessed out of class
+	
+**************************************************************************
+|                          |--> Class1--> private methods and variables  | 
+| Project-->|-->Package1-->|                                             |
+|                          |--> Class2--> private methods and variables  |
+|                                                                        |
+**************************************************************************
+
+    So here in project we have package1
+    in package1 we have multiple classes class1 and class2
+    in class1 and class2 we have private methods and variables
+
+    Now these private methods and variables are only accessible in their respecive classes 
+    i.e. methods and variables of class1 are only accessible in class1 and 
+         methods and variables of class2 are only accessible in class2 
+    because they are private and they cannot be accessed outside of their classes
+
+    Also We cannot access class1's private methods and variables in class2 
+    because they are in the same package but they are private and they cannot be accessed outside of their classes
+
+    e.g. of private methods and variables in Java:
+
+    public class Class1 
+    {
+        private int myPrivateVariable; // This is a private variable
+
+        private void myPrivateMethod() // This is a private method
+        { 
+            // method body
+        }
+    }  
+
+Default:
+    If access modifiers is default then we can access these methods and variables within the class as well as within the package 
+    of their class but we cannot access these methods and variables outside of their package
+    
+*************************************************************************
+|                                                                        |
+|                          |--> Class1--> default methods and variables  |
+|           |-->Package1-->|                                             |
+|           |              |--> Class2--> default methods and variables  | 
+| Project-->|                                                            |
+|           |                                                            |
+|           |-->Package2------> Class3--> default methods and variables  |
+|                                                                        |
+*************************************************************************
+
+    So here we have a package1 which contains multiple classes class1 and class2.
+    In these classes there are default methods and variables
+
+    And Scope of default methods and variables is within the package of their classes 
+    Here class1 is in package1 that means we can access the default methods of class1 in class2 as well and vice verse beacuse
+    class2 also contains default methods and variables and their scope is within package
+    So in package1 we can access class1's and class2's default methods and variables
+
+    But as there is another package as 'package2' which contains class3 
+    and if we try to access class1's or class2's default methods and variables in class3 then it will not work because
+    class3 is in different package than class1 and class2 and default methods and variables cannot be accessed outside of their 
+    package
+
+    e.g. of default methods and variables in Java:
+
+    public class Class1 
+    {
+        int myDefaultVariable; // This is a default variable
+
+        void myDefaultMethod() // This is a default method
+        { 
+            // method body
+        }   
+    }
+
+Protected:
+    If access modifiers is protected then we can access these methods and variables within the class and also within the 
+    package of their classes and also in the child classes of their classes
+    Like Package-->Classes--> methods and variables
+    
+************************************************************************************************
+|                                                                                               |
+|                          |--> Class1--> protected methods and variables                       |
+|           |-->Package1-->|                                                                    |
+|           |              |--> Class2--> protected methods and variables                       | 
+| Project-->|                                                                                   |
+|           |                                                                                   |
+|           |-->Package2------> Class3--> protected methods and variables                       |
+|           |                                                                                   |
+|           |-->Package2------> CC1 (child class of Class1)--> protected methods and variables  |
+|                                                                                               |
+************************************************************************************************
+
+    So here we have a package1 which contains multiple classes class1 and class2.
+    In these classes there are protected methods and variables
+    And Scope of protected methods and variables is within the package of their classes and also in the child classes of their classes
+
+    for e.g. class1 is in package1 that means we can access the protected methods of class1 in class2 as well and vice verse beacuse
+    class2 also contains protected methods and variables and their scope is within package
+    So in package1 we can access class1's and class2's protected methods and variables
+
+    But as there is another package as 'package2' which contains class3 
+    and if we try to access class1's or class2's protected methods and variables in class3 then it will not work because
+    class3 is in different package than class1 and class2 and protected methods and variables cannot be accessed outside of their 
+    package
+
+    But if we have a child class of class1 in package2 and if we try to access class1's protected methods and variables in that 
+    child class then it will work because protected methods and variables can be accessed in child classes of their classes
+
+e,g how class1 will have cc1 as child class in package2 when class1 is in package1
+
+
+package package1;
+
+public class Class1 
+{
+    protected int myProtectedVariable; // This is a protected variable 
+
+    protected void myProtectedMethod() // This is a protected method
+    {
+        // method body
+    }
+}
+
+package package2; // This is another package
+
+import package1.Class1;  // Importing Class1 from package1
+
+public class CC1 extends Class1
+{
+    void accessProtectedMembers()
+    {
+        // We can access Class1's protected members here because CC1 is a child class of Class1
+        myProtectedVariable = 10; // Accessing protected variable from Class1
+        myProtectedMethod(); // Accessing protected method from Class1
+    }
+}
+
+Public:
+    If access modifiers is public then we can access these methods and variables from anywhere in the project
+    Like Package-->Classes--> methods and variables
+    
+************************************************************************************************
+|                                                                                               |
+|                          |--> Class1--> public methods and variables                          |
+|           |-->Package1-->|                                                                    |
+|           |              |--> Class2--> public methods and variables                          |
+| Project-->|                                                                                   |
+|           |                                                                                   |   
+|           |-->Package2------> Class3--> public methods and variables                          |
+|           |                                                                                   |   
+|           |-->Package2------> CC1 (child class of Class1)--> public methods and variables     |
+|                                                                                               |
+************************************************************************************************
+
+    So here we have a package1 which contains multiple classes class1 and class2.
+    In these classes there are public methods and variables
+    And Scope of public methods and variables is anywhere in the project
+
+    for e.g. class1 is in package1 that means we can access the public methods of class1 in class2 as well and vice verse beacuse
+    class2 also contains public methods and variables and their scope is anywhere in the project
+    So in package1 we can access class1's and class2's public methods and variables
+
+    Also as there is another package as 'package2' which contains class3 
+    and if we try to access class1's or class2's public methods and variables in class3 then it will work because
+    class3 is in different package than class1 and class2 but public methods and variables can be accessed anywhere in the project
+    So we can access class1's and class2's public methods and variables in class3 as well
+
+    Also if we have a child class of class1 in package2 and if we try to access class1's public methods and variables in that 
+    child class then it will work because public methods and variables can be accessed anywhere in the project
+
+    e.g. of public methods and variables in Java:
+
+    Package package1;
+
+    public class Class1 
+    {
+        public int myPublicVariable; // This is a public variable
+
+        public void myPublicMethod() // This is a public method
+        { 
+            // method body
+        }   
+    }
+
+    Package package2;   
+
+    import package1.Class1;  // Importing Class1 from package1
+
+    public class Class2 
+    {
+        void accessPublicMembers()  
+        {
+            Class1 class1obj = new Class1();
+            // We can access Class1's public members here because public members can be accessed anywhere in the project
+            class1obj.myPublicVariable = 10; // Accessing public variable from Class1
+            class1obj.myPublicMethod(); // Accessing public method from Class1
+        }   
+    }
+
+    public class CC1 extends Class1
+    {
+        void accessPublicMembers()  
+        {   
+            // We can access Class1's public members here because public members can be accessed anywhere in the project
+
+            myPublicVariable = 10; // Accessing public variable from Class1
+            myPublicMethod(); // Accessing public method from Class1
+        }
+    }
+
+
+*/
