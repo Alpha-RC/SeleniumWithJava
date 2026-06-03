@@ -17,7 +17,7 @@ public class BrowserMethods {
 		driver.findElement(By.xpath("//a[normalize-space()='OrangeHRM, Inc']")).click();
 		Thread.sleep(5000);
 		
-//		in above case when clicked on element, it will open a new window in browser. 
+//		in above case when clicked on element, it will open a new window in browser.
 //		But the driver will be focused on first opened window only
 		
 		driver.close(); //--> this will close single browser window wherever your driver is focused.
